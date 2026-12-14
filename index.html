@@ -455,7 +455,7 @@ img{display:block;max-width:100%}
     <div class="tag-row">
       <span class="tag"><span class="dot"></span><b>v2.0.0</b> 正式版</span>
       <span class="tag">Windows 10 / 11</span>
-      <span class="tag">32 / 64 位</span>
+      <span class="tag">64 位</span>
       <span class="tag">约 315 MB</span>
     </div>
 
@@ -490,7 +490,7 @@ img{display:block;max-width:100%}
       </div>
     </div>
 
-    <div class="verify">
+    <div class="verify" id="verifyBox">
       <b>SHA-256</b>
       <code id="shaText">待填入安装包校验值</code>
       <button class="copy-btn" id="copySha" type="button">复制</button>
@@ -558,7 +558,7 @@ img{display:block;max-width:100%}
         <div class="rel-date" id="relDate">发布于 2026-12-14</div>
 
         <div class="spec-list">
-          <div class="spec"><span class="spec-k">系统要求</span><span class="spec-v">Windows 10 / 11（32 / 64 位）</span></div>
+          <div class="spec"><span class="spec-k">系统要求</span><span class="spec-v">Windows 10 / 11（64 位）</span></div>
           <div class="spec"><span class="spec-k">安装包大小</span><span class="spec-v" id="relSize">约 315 MB</span></div>
           <div class="spec"><span class="spec-k">安装方式</span><span class="spec-v">EXE 向导安装</span></div>
           <div class="spec"><span class="spec-k">界面语言</span><span class="spec-v">简体中文</span></div>
@@ -618,11 +618,11 @@ img{display:block;max-width:100%}
       </details>
       <details>
         <summary><span>支持哪些系统？</span></summary>
-        <div class="a">当前只提供 Windows 版，支持 <code>Windows 10 / 11</code>，32 位和 64 位系统都能安装。macOS、Android、iOS、Linux 暂无计划，页面上的按钮只是预留位置。</div>
+        <div class="a">当前只提供 Windows 版，需要 <code>Windows 10 / 11 64 位</code> 系统。macOS、Android、iOS、Linux 暂无计划，页面上的按钮只是预留位置。</div>
       </details>
       <details>
         <summary><span>下载速度慢或中断怎么办？</span></summary>
-        <div class="a">建议更换浏览器或稍后重试。下载完成后可对照页面顶部的 <code>SHA-256</code> 校验值确认文件完整，不一致请重新下载。</div>
+        <div class="a">建议更换浏览器或稍后重试。多次失败可发邮件到页面底部的反馈邮箱，说明你的系统版本和报错内容。</div>
       </details>
       <details>
         <summary><span>付费功能怎么开通？</span></summary>
@@ -699,7 +699,7 @@ const RELEASE = {
   version : "2.0.0",
   date    : "2026-12-14",
   size    : "约 315 MB",
-  sha256  : "f32d2199d1ff968a8bd84dcd09b6f0f3709cc9fd0d73bfc027459416afadbacf",
+  sha256  : "",
   downloads: {
     windows: "",           // ← 填 Windows 安装包地址
     macos  : "",           // ← 预留
@@ -725,11 +725,11 @@ const PLATFORM_NAME = {
   document.getElementById("relDate").textContent = "发布于 " + RELEASE.date;
   document.getElementById("relSize").textContent = RELEASE.size;
 
-  const shaEl = document.getElementById("shaText");
+  const shaBox = document.getElementById("verifyBox");
   if (RELEASE.sha256) {
-    shaEl.textContent = RELEASE.sha256;
-  } else {
-    shaEl.textContent = "待填入安装包校验值";
+    document.getElementById("shaText").textContent = RELEASE.sha256;
+  } else if (shaBox) {
+    shaBox.style.display = "none";
   }
 })();
 
