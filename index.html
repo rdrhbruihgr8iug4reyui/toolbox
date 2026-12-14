@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>综合工具箱 — 官方下载</title>
+<meta name="description" content="综合工具箱官方下载页，Windows 版免费下载。当前版本 v2.0.0，安装包约 315 MB。">
+<link rel="icon" href="./icon.png">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<style>
+/* ===================== 基础变量 ===================== */
+:root{
+  --bg:#05060b;
+  --panel:rgba(255,255,255,.033);
+  --panel-hi:rgba(255,255,255,.055);
+  --line:rgba(255,255,255,.085);
+  --line-hi:rgba(255,255,255,.16);
+  --txt:#eaeef7;
+  --sub:#98a1b6;
+  --dim:#6b7488;
+  --accent:#4dd0ff;
+  --accent2:#5f6dff;
+  --ok:#3ddc97;
+  --radius:16px;
+  --font:"Noto Sans SC","PingFang SC","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--font);
+  background:var(--bg);
+  color:var(--txt);
+  line-height:1.7;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+::selection{background:rgba(77,208,255,.28);color:#fff}
+
+/* 滚动条 */
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:#08090e}
+::-webkit-scrollbar-thumb{background:#232838;border-radius:10px;border:2px solid #08090e}
+::-webkit-scrollbar-thumb:hover{background:#333b52}
+
+/* ===================== 背景层 ===================== */
+.bg-grid{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.032) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.032) 1px,transparent 1px);
+  background-size:58px 58px;
+  -webkit-mask-image:radial-gradient(ellipse 85% 62% at 50% 0%,#000 20%,transparent 78%);
+  mask-image:radial-gradient(ellipse 85% 62% at 50% 0%,#000 20%,transparent 78%);
+}
+.bg-glow{
+  position:fixed;z-index:0;pointer-events:none;
+  width:1100px;height:1100px;left:50%;top:-620px;transform:translateX(-50%);
+  background:radial-gradient(circle,rgba(78,150,255,.20) 0%,rgba(90,80,255,.10) 34%,transparent 66%);
+  filter:blur(10px);
+}
+.bg-glow.b2{
+  width:700px;height:700px;left:auto;right:-260px;top:34%;transform:none;
+  background:radial-gradient(circle,rgba(45,210,255,.10) 0%,transparent 66%);
+}
+
+/* ===================== 导航 ===================== */
+.nav{
+  position:sticky;top:0;z-index:100;
+  backdrop-filter:blur(18px) saturate(160%);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
+  background:rgba(5,6,11,.72);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.nav-inner{
+  max-width:1160px;margin:0 auto;padding:0 24px;
+  height:66px;display:flex;align-items:center;gap:16px;
+}
+.brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
+.brand img{width:32px;height:32px;border-radius:9px}
+.brand-name{font-size:15.5px;font-weight:700;letter-spacing:.4px}
+.nav-links{display:flex;align-items:center;gap:4px;margin-left:26px}
+.nav-links a{
+  padding:7px 13px;border-radius:8px;font-size:14px;color:var(--sub);
+  transition:color .18s,background .18s;
+}
+.nav-links a:hover{color:var(--txt);background:rgba(255,255,255,.05)}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.nav-ver{
+  font-size:12px;color:var(--dim);font-family:var(--mono);
+  padding:4px 9px;border:1px solid var(--line);border-radius:999px;
+}
+.btn-nav{
+  display:inline-flex;align-items:center;gap:7px;
+  height:36px;padding:0 16px;border-radius:9px;
+  font-size:13.5px;font-weight:700;color:#fff;
+  background:linear-gradient(135deg,#2f9dff,#5f6dff);
+  box-shadow:0 4px 16px rgba(60,120,255,.28);
+  transition:transform .18s,box-shadow .18s;white-space:nowrap;
+}
+.btn-nav:hover{transform:translateY(-1px);box-shadow:0 7px 22px rgba(60,120,255,.42)}
+
+/* ===================== 主视觉 ===================== */
+.hero{
+  position:relative;z-index:1;
+  max-width:1160px;margin:0 auto;padding:84px 24px 0;
+  text-align:center;
+}
+.hero-icon-wrap{position:relative;display:inline-block;margin-bottom:34px}
+.hero-ring{
+  position:absolute;inset:-46px;border-radius:50%;
+  background:conic-gradient(from 0deg,rgba(77,208,255,0),rgba(77,208,255,.5),rgba(95,109,255,.5),rgba(77,208,255,0));
+  filter:blur(26px);opacity:.55;animation:spin 14s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-icon{
+  position:relative;width:168px;height:168px;border-radius:38px;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.10),
+    0 24px 70px rgba(45,120,255,.34),
+    0 8px 24px rgba(0,0,0,.6);
+  animation:float 6s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+.hero h1{
+  font-size:clamp(38px,6.6vw,74px);
+  line-height:1.08;font-weight:900;letter-spacing:-1.5px;
+  background:linear-gradient(180deg,#ffffff 22%,#a9b6d4 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  margin-bottom:18px;
+}
+.hero-sub{
+  font-size:clamp(15px,1.55vw,17.5px);color:var(--sub);
+  max-width:640px;margin:0 auto 26px;
+}
+.tag-row{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-bottom:38px}
+.tag{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:12.5px;color:#b7c1d6;
+  padding:5px 12px;border-radius:999px;
+  border:1px solid var(--line);background:rgba(255,255,255,.028);
+}
+.tag b{color:#fff;font-weight:600}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
+
+/* 主下载按钮 */
+.dl-main{display:flex;flex-direction:column;align-items:center;gap:14px}
+.btn-primary{
+  position:relative;display:inline-flex;align-items:center;gap:13px;
+  height:64px;padding:0 22px 0 26px;border-radius:15px;
+  background:linear-gradient(135deg,#2fa2ff 0%,#4a7dff 48%,#6a5cff 100%);
+  color:#fff;font-size:18px;font-weight:700;letter-spacing:.3px;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.30) inset,
+    0 14px 34px rgba(55,110,255,.38),
+    0 4px 12px rgba(0,0,0,.35);
+  transition:transform .2s cubic-bezier(.2,.7,.3,1),box-shadow .2s,filter .2s;
+  overflow:hidden;cursor:pointer;
+}
+.btn-primary::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.28) 48%,transparent 66%);
+  transform:translateX(-120%);transition:transform .75s;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 20px 44px rgba(55,110,255,.5),0 6px 16px rgba(0,0,0,.4)}
+.btn-primary:hover::after{transform:translateX(120%)}
+.btn-primary:active{transform:translateY(0) scale(.99)}
+.btn-chip{
+  display:inline-flex;align-items:center;
+  height:26px;padding:0 10px;border-radius:7px;
+  background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.18);
+  font-size:12px;font-weight:600;font-family:var(--mono);letter-spacing:.3px;
+}
+.dl-hint{font-size:13px;color:var(--dim)}
+.dl-hint i{font-style:normal;color:#8b98b4}
+
+/* 其他平台预留 */
+.plat-block{margin-top:34px}
+.plat-cap{
+  font-size:12px;color:var(--dim);letter-spacing:1.6px;text-transform:uppercase;
+  display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:16px;
+}
+.plat-cap::before,.plat-cap::after{
+  content:"";width:52px;height:1px;background:linear-gradient(90deg,transparent,var(--line-hi),transparent);
+}
+.plat-row{display:flex;justify-content:center;flex-wrap:wrap;gap:11px}
+.plat{
+  display:inline-flex;align-items:center;gap:9px;
+  height:44px;padding:0 16px;border-radius:11px;
+  border:1px solid var(--line);background:rgba(255,255,255,.026);
+  color:#c2cbdd;font-size:13.5px;font-weight:500;
+  transition:border-color .2s,background .2s,color .2s,transform .2s;
+}
+.plat:hover{border-color:var(--line-hi);background:rgba(255,255,255,.05);transform:translateY(-1px);color:#fff}
+.plat .reserve{
+  font-size:10.5px;color:#7c8599;border:1px solid rgba(255,255,255,.10);
+  padding:1px 6px;border-radius:5px;letter-spacing:.2px;
+}
+.plat.is-ready{border-color:rgba(77,208,255,.4);background:rgba(77,208,255,.07);color:#dff4ff}
+.plat.is-ready .reserve{color:#9fe6ff;border-color:rgba(77,208,255,.4)}
+
+/* 校验行 */
+.verify{
+  margin-top:40px;display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;
+  font-size:12px;color:var(--dim);font-family:var(--mono);
+  padding:9px 15px;border:1px dashed rgba(255,255,255,.10);border-radius:10px;
+  max-width:100%;
+}
+.verify b{color:#9aa4ba;font-weight:500;font-family:var(--font)}
+.verify code{color:#7f8aa3;word-break:break-all;font-size:11.5px}
+.copy-btn{
+  font-size:11px;color:#93c5fd;background:rgba(77,208,255,.10);
+  border:1px solid rgba(77,208,255,.24);border-radius:6px;
+  padding:2px 8px;cursor:pointer;font-family:var(--font);
+  transition:background .18s;
+}
+.copy-btn:hover{background:rgba(77,208,255,.2)}
+
+/* ===================== 通用区块 ===================== */
+.section{position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:0 24px}
+.sec-head{margin-bottom:34px}
+.sec-kicker{
+  font-size:12px;letter-spacing:2px;text-transform:uppercase;
+  color:#5d8dff;font-weight:700;margin-bottom:10px;
+}
+.sec-title{font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.5px;line-height:1.3}
+.sec-desc{color:var(--sub);font-size:14.5px;margin-top:9px;max-width:560px}
+
+/* ===================== 功能卡片 ===================== */
+.features{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(238px,1fr));
+  gap:16px;margin-top:44px;
+}
+.card{
+  position:relative;padding:26px 22px 28px;border-radius:var(--radius);
+  border:1px solid var(--line);background:var(--panel);
+  overflow:hidden;transition:border-color .25s,background .25s,transform .25s;
+}
+.card::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(77,208,255,.55),transparent);
+  opacity:0;transition:opacity .25s;
+}
+.card:hover{border-color:var(--line-hi);background:var(--panel-hi);transform:translateY(-3px)}
+.card:hover::before{opacity:1}
+.card-ico{
+  width:42px;height:42px;border-radius:11px;display:grid;place-items:center;
+  background:linear-gradient(145deg,rgba(77,208,255,.16),rgba(95,109,255,.10));
+  border:1px solid rgba(77,208,255,.20);margin-bottom:16px;color:#7fd9ff;
+}
+.card h3{font-size:15.5px;font-weight:700;margin-bottom:8px;letter-spacing:.2px}
+.card p{font-size:13.5px;color:var(--sub);line-height:1.75}
+
+/* ===================== 版本 / 更新日志 ===================== */
+.release-wrap{
+  margin-top:46px;display:grid;grid-template-columns:1.05fr 1.25fr;gap:18px;align-items:stretch;
+}
+.panel{
+  border:1px solid var(--line);border-radius:var(--radius);
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.018));
+  padding:30px 28px;
+}
+.rel-badge{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:11.5px;font-weight:700;letter-spacing:1px;color:#9fe6ff;
+  background:rgba(77,208,255,.10);border:1px solid rgba(77,208,255,.25);
+  padding:4px 10px;border-radius:6px;margin-bottom:18px;
+}
+.rel-ver{font-size:42px;font-weight:900;letter-spacing:-1.5px;line-height:1.1;margin-bottom:6px}
+.rel-ver span{font-size:15px;font-weight:600;color:var(--dim);letter-spacing:0;margin-left:8px}
+.rel-date{font-size:12.5px;color:var(--dim);font-family:var(--mono);margin-bottom:24px}
+.spec-list{display:flex;flex-direction:column;gap:0;margin-bottom:26px}
+.spec{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:11px 0;border-bottom:1px solid rgba(255,255,255,.055);font-size:13px;
+}
+.spec:last-child{border-bottom:none}
+.spec-k{color:var(--dim)}
+.spec-v{color:#d8e0ef;font-family:var(--mono);font-size:12.5px;text-align:right}
+.btn-block{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  height:50px;border-radius:12px;font-size:15px;font-weight:700;color:#fff;
+  background:linear-gradient(135deg,#2fa2ff,#5f6dff);
+  box-shadow:0 10px 26px rgba(55,110,255,.30);
+  transition:transform .18s,box-shadow .18s;cursor:pointer;border:none;width:100%;
+  font-family:var(--font);
+}
+.btn-block:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(55,110,255,.44)}
+
+.log-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:22px}
+.log-head h3{font-size:16.5px;font-weight:700}
+.log-head span{font-size:12px;color:var(--dim);font-family:var(--mono)}
+.log{position:relative;padding-left:22px}
+.log::before{
+  content:"";position:absolute;left:4px;top:6px;bottom:6px;width:1px;
+  background:linear-gradient(180deg,rgba(77,208,255,.45),rgba(255,255,255,.06));
+}
+.log-item{position:relative;padding-bottom:22px}
+.log-item:last-child{padding-bottom:0}
+.log-item::before{
+  content:"";position:absolute;left:-22px;top:7px;width:9px;height:9px;border-radius:50%;
+  background:#0a0d16;border:1.5px solid rgba(77,208,255,.65);
+  box-shadow:0 0 10px rgba(77,208,255,.45);
+}
+.log-v{font-size:13.5px;font-weight:700;color:#e6ecf8;margin-bottom:2px}
+.log-v em{font-style:normal;font-size:11px;color:var(--dim);font-family:var(--mono);margin-left:8px;font-weight:400}
+.log-txt{font-size:13px;color:var(--sub);line-height:1.8}
+.log-txt li{list-style:none;position:relative;padding-left:13px}
+.log-txt li::before{content:"·";position:absolute;left:3px;color:#4d7cff;font-weight:900}
+
+/* ===================== FAQ ===================== */
+.faq{max-width:840px;margin-top:44px}
+.faq details{
+  border:1px solid var(--line);border-radius:13px;background:var(--panel);
+  margin-bottom:10px;overflow:hidden;transition:border-color .2s,background .2s;
+}
+.faq details[open]{border-color:rgba(77,208,255,.28);background:rgba(77,208,255,.035)}
+.faq summary{
+  cursor:pointer;list-style:none;padding:17px 22px;
+  font-size:14.5px;font-weight:600;color:#e2e8f4;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{
+  content:"";width:8px;height:8px;flex-shrink:0;
+  border-right:1.6px solid #7c879c;border-bottom:1.6px solid #7c879c;
+  transform:rotate(45deg);transition:transform .25s;margin-top:-3px;
+}
+.faq details[open] summary::after{transform:rotate(-135deg);margin-top:3px}
+.faq .a{padding:0 22px 19px;font-size:13.5px;color:var(--sub);line-height:1.85}
+.faq .a code{
+  font-family:var(--mono);font-size:12px;background:rgba(255,255,255,.06);
+  padding:1px 6px;border-radius:5px;color:#a9d8ff;
+}
+
+/* ===================== 页脚 ===================== */
+.footer{
+  position:relative;z-index:1;margin-top:110px;
+  border-top:1px solid rgba(255,255,255,.07);
+  background:rgba(255,255,255,.012);
+}
+.footer-inner{
+  max-width:1160px;margin:0 auto;padding:44px 24px 40px;
+  display:flex;flex-wrap:wrap;gap:26px;align-items:flex-start;justify-content:space-between;
+}
+.f-brand{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+.f-brand img{width:28px;height:28px;border-radius:8px}
+.f-brand b{font-size:14.5px;font-weight:700}
+.f-note{font-size:12.5px;color:var(--dim);max-width:380px;line-height:1.8}
+.f-links{display:flex;gap:34px;flex-wrap:wrap}
+.f-col{display:flex;flex-direction:column;gap:9px}
+.f-col h4{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#5f6a80;font-weight:700;margin-bottom:3px}
+.f-col a{font-size:13px;color:#8b95ab;transition:color .18s}
+.f-col a:hover{color:#e6ecf8}
+.f-bottom{
+  border-top:1px solid rgba(255,255,255,.05);
+  padding:18px 24px;text-align:center;font-size:12px;color:#565f73;
+}
+.f-bottom span{display:block;line-height:1.9}
+
+/* ===================== Toast ===================== */
+.toast{
+  position:fixed;left:50%;bottom:38px;transform:translate(-50%,22px);
+  z-index:999;opacity:0;pointer-events:none;
+  display:flex;align-items:center;gap:10px;
+  padding:12px 20px;border-radius:12px;
+  background:rgba(16,19,28,.96);border:1px solid rgba(255,255,255,.13);
+  box-shadow:0 18px 46px rgba(0,0,0,.6);
+  font-size:13.5px;color:#e9eefb;max-width:calc(100vw - 40px);
+  backdrop-filter:blur(12px);
+  transition:opacity .28s,transform .28s cubic-bezier(.2,.7,.3,1);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast svg{flex-shrink:0;color:#7fd9ff}
+
+/* 入场动画 */
+.reveal{opacity:0;transform:translateY(18px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .75s cubic-bezier(.2,.7,.3,1),transform .75s cubic-bezier(.2,.7,.3,1)}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .hero-icon,.hero-ring{animation:none}
+  html{scroll-behavior:auto}
+}
+
+/* ===================== 响应式 ===================== */
+@media (max-width:980px){
+  .release-wrap{grid-template-columns:1fr}
+  .nav-links{display:none}
+}
+@media (max-width:720px){
+  .hero{padding-top:56px}
+  .hero-icon{width:124px;height:124px;border-radius:29px}
+  .hero-ring{inset:-34px}
+  .hero-icon-wrap{margin-bottom:26px}
+  .btn-primary{height:58px;font-size:16.5px;padding:0 18px 0 22px;width:100%;justify-content:center;max-width:420px}
+  .btn-chip{display:none}
+  .plat{flex:1 1 calc(50% - 11px);justify-content:center;min-width:0}
+  .plat .reserve{display:none}
+  .panel{padding:24px 20px}
+  .rel-ver{font-size:34px}
+  .verify{font-size:11px;padding:8px 12px}
+  .footer-inner{flex-direction:column;gap:30px}
+  .f-links{gap:26px}
+  .section,.hero,.nav-inner{padding-left:18px;padding-right:18px}
+  .nav-ver{display:none}
+  .btn-nav{height:33px;padding:0 13px;font-size:12.5px}
+  .brand-name{font-size:14.5px}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+<div class="bg-glow b2"></div>
+
+<!-- ===================== 导航 ===================== -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <img src="./icon.png" alt="综合工具箱">
+      <span class="brand-name">综合工具箱</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#features">功能</a>
+      <a href="#download">下载</a>
+      <a href="#changelog">更新日志</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <div class="nav-right">
+      <span class="nav-ver" id="navVer">v2.0.0</span>
+      <a class="btn-nav" href="#download" data-download="windows">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.6l7.4-1v7.1H3V5.6zm0 12.8l7.4 1v-7.1H3v6.1zM11.6 4.4L21 3v8.7h-9.4V4.4zm0 15.2L21 21v-8.7h-9.4v7.3z"/></svg>
+        <span>下载</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===================== 主视觉 ===================== -->
+  <section class="hero">
+    <div class="hero-icon-wrap">
+      <div class="hero-ring"></div>
+      <img class="hero-icon" src="./icon.png" alt="综合工具箱 图标">
+    </div>
+
+    <h1>综合工具箱</h1>
+    <p class="hero-sub">一个装进电脑的综合工具箱，从图片、PDF 到音视频与安全取证，60 项工具集中在一处，打开即用。</p>
+
+    <div class="tag-row">
+      <span class="tag"><span class="dot"></span><b>v2.0.0</b> 正式版</span>
+      <span class="tag">Windows 10 / 11</span>
+      <span class="tag">32 / 64 位</span>
+      <span class="tag">约 315 MB</span>
+    </div>
+
+    <div class="dl-main">
+      <a class="btn-primary" href="#" data-download="windows" role="button">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.6l7.4-1v7.1H3V5.6zm0 12.8l7.4 1v-7.1H3v6.1zM11.6 4.4L21 3v8.7h-9.4V4.4zm0 15.2L21 21v-8.7h-9.4v7.3z"/></svg>
+        <span>Windows 下载</span>
+        <span class="btn-chip">EXE · 315 MB</span>
+      </a>
+      <p class="dl-hint">文件较大（315 MB），建议用 Chrome / Edge 下载；遇到 SmartScreen 提示请选择「仍要运行」</p>
+    </div>
+
+    <div class="plat-block">
+      <div class="plat-cap"><span>其他平台 · 即将开放</span></div>
+      <div class="plat-row" id="platRow">
+        <a class="plat" href="#" data-download="macos">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          <span>macOS</span><span class="reserve">预留</span>
+        </a>
+        <a class="plat" href="#" data-download="android">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.6"/><path d="M11 18.5h2"/></svg>
+          <span>Android</span><span class="reserve">预留</span>
+        </a>
+        <a class="plat" href="#" data-download="ios">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.6"/><path d="M11 18.5h2"/></svg>
+          <span>iOS</span><span class="reserve">预留</span>
+        </a>
+        <a class="plat" href="#" data-download="linux">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="17" rx="2.4"/><path d="M7 9l3 3-3 3M13 15h4"/></svg>
+          <span>Linux</span><span class="reserve">预留</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="verify">
+      <b>SHA-256</b>
+      <code id="shaText">待填入安装包校验值</code>
+      <button class="copy-btn" id="copySha" type="button">复制</button>
+    </div>
+  </section>
+
+  <!-- ===================== 功能 ===================== -->
+  <section class="section" id="features" style="margin-top:100px">
+    <div class="sec-head reveal">
+      <div class="sec-kicker">Features</div>
+      <h2 class="sec-title">为什么用它</h2>
+      <p class="sec-desc">不做花哨的堆料，只把每天都要用到的功能整理好，放在一个干净的地方。</p>
+    </div>
+
+    <div class="features">
+      <article class="card reveal">
+        <div class="card-ico">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>
+        </div>
+        <h3>60 项工具</h3>
+        <p>图片、PDF、音视频、办公与安全取证，60 项功能收进同一个界面，不用再装一堆零散软件。</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-ico">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 13.5H11l-1 8.5 8.5-11.5H12l1-8.5z"/></svg>
+        </div>
+        <h3>批量处理</h3>
+        <p>左侧选文件、右侧调参数，支持同名文件策略和自定义输出目录，进度与日志随时可查。</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-ico">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3.5V7h-3.5"/></svg>
+        </div>
+        <h3>每项都有说明</h3>
+        <p>每个功能内置使用说明，把步骤、参数和注意事项写清楚，第一次用也能直接上手。</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-ico">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.6c0 4.4-3.1 8.2-7.5 9.4-4.4-1.2-7.5-5-7.5-9.4V6L12 3z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>
+        </div>
+        <h3>开源合规</h3>
+        <p>内置开源许可页，第三方组件的版本、协议与源码地址齐全，LGPL 合规材料随包分发。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== 下载 & 更新日志 ===================== -->
+  <section class="section" id="download" style="margin-top:92px">
+    <div class="sec-head reveal">
+      <div class="sec-kicker">Download</div>
+      <h2 class="sec-title" id="changelog">最新版本与更新日志</h2>
+      <p class="sec-desc">建议始终使用最新版本，历史版本可在更新日志中查看改动。</p>
+    </div>
+
+    <div class="release-wrap">
+      <!-- 版本卡 -->
+      <div class="panel reveal">
+        <div class="rel-badge">
+          <span class="dot"></span><span>最新稳定版</span>
+        </div>
+        <div class="rel-ver" id="relVer">v2.0.0<span>Stable</span></div>
+        <div class="rel-date" id="relDate">发布于 2026-12-14</div>
+
+        <div class="spec-list">
+          <div class="spec"><span class="spec-k">系统要求</span><span class="spec-v">Windows 10 / 11（32 / 64 位）</span></div>
+          <div class="spec"><span class="spec-k">安装包大小</span><span class="spec-v" id="relSize">约 315 MB</span></div>
+          <div class="spec"><span class="spec-k">安装方式</span><span class="spec-v">EXE 向导安装</span></div>
+          <div class="spec"><span class="spec-k">界面语言</span><span class="spec-v">简体中文</span></div>
+        </div>
+
+        <button class="btn-block" type="button" data-download="windows">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 19.5h15"/></svg>
+          <span>下载 Windows 版</span>
+        </button>
+      </div>
+
+      <!-- 更新日志 -->
+      <div class="panel reveal">
+        <div class="log-head">
+          <h3>更新日志</h3>
+          <span>CHANGELOG</span>
+        </div>
+        <div class="log">
+          <div class="log-item">
+            <div class="log-v">v2.0.0 <em>2026-12-14</em></div>
+            <ul class="log-txt">
+              <li>付费区从 20 项扩展到 60 项</li>
+              <li>新增电商主图、3D LUT、内容感知去物、老照片修复、多平台裁切等图像工具</li>
+              <li>新增 PDF Bates 编号、拆分合并、AES-256 权限、扫描件规范化等文档工具</li>
+              <li>新增哈希取证清单、文件夹快照对比、密码审计、文件粉碎、Ed25519 签名</li>
+              <li>新增视频批量转码、视频水印、抽帧联系表、音频响度标准化、字幕硬烧录</li>
+              <li>21–60 号统一批量界面，支持同名策略、输出目录、进度与日志</li>
+              <li>每项功能补充「使用说明」，写清步骤、参数和注意事项</li>
+              <li>账号注销增加二次确认，未到期卡密会明确提示</li>
+              <li>修复 PDF 兼容、视频编码器回退与批量处理边界问题</li>
+              <li>开源许可页补齐第三方组件、版本、协议和源码地址，LGPL 合规材料随包分发</li>
+            </ul>
+          </div>
+          <div class="log-item">
+            <div class="log-v">v1.0.0 <em>内部版本</em></div>
+            <ul class="log-txt">
+              <li>核心框架与 20 项基础工具</li>
+              <li>小范围内测，未公开发布</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FAQ ===================== -->
+  <section class="section" id="faq" style="margin-top:92px">
+    <div class="sec-head reveal">
+      <div class="sec-kicker">FAQ</div>
+      <h2 class="sec-title">常见问题</h2>
+    </div>
+
+    <div class="faq reveal">
+      <details open>
+        <summary><span>安装时提示「Windows 已保护你的电脑」怎么办？</span></summary>
+        <div class="a">这是 SmartScreen 对下载量较少的新软件的常规提示。点击「更多信息」→「仍要运行」即可继续安装。如果下载来源是本站，安装包不会包含恶意代码。</div>
+      </details>
+      <details>
+        <summary><span>支持哪些系统？</span></summary>
+        <div class="a">当前只提供 Windows 版，支持 <code>Windows 10 / 11</code>，32 位和 64 位系统都能安装。macOS、Android、iOS、Linux 暂无计划，页面上的按钮只是预留位置。</div>
+      </details>
+      <details>
+        <summary><span>下载速度慢或中断怎么办？</span></summary>
+        <div class="a">建议更换浏览器或稍后重试。下载完成后可对照页面顶部的 <code>SHA-256</code> 校验值确认文件完整，不一致请重新下载。</div>
+      </details>
+      <details>
+        <summary><span>付费功能怎么开通？</span></summary>
+        <div class="a">通过卡密开通。在软件内输入卡密即可解锁付费区；卡密未到期时注销账号，软件会先给出明确提示，避免误操作。</div>
+      </details>
+      <details>
+        <summary><span>安装包为什么有 315 MB？</span></summary>
+        <div class="a">安装包里打包了图像、PDF、音视频处理所需的组件与编码器，体积偏大，但装好之后不用再单独补装运行库。</div>
+      </details>
+      <details>
+        <summary><span>怎么卸载？会留下残留吗？</span></summary>
+        <div class="a">在「设置 → 应用 → 已安装的应用」中找到「综合工具箱」，点击卸载即可。卸载程序会同时清理安装目录与注册表项。</div>
+      </details>
+      <details>
+        <summary><span>发现 Bug 或有功能建议怎么反馈？</span></summary>
+        <div class="a">可通过页脚的反馈邮箱联系我们，附上系统版本和问题截图，会更快定位。</div>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== 页脚 ===================== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="f-brand">
+        <img src="./icon.png" alt="综合工具箱">
+        <b>综合工具箱</b>
+      </div>
+      <p class="f-note">本站为软件官方下载页，仅提供安装包下载，不收集任何个人信息。</p>
+    </div>
+    <div class="f-links">
+      <div class="f-col">
+        <h4>产品</h4>
+        <a href="#features">功能</a>
+        <a href="#download">下载</a>
+        <a href="#changelog">更新日志</a>
+      </div>
+      <div class="f-col">
+        <h4>支持</h4>
+        <a href="#faq">常见问题</a>
+        <a href="mailto:kunkunzhanni@qq.com">kunkunzhanni@qq.com</a>
+      </div>
+      <div class="f-col">
+        <h4>关于</h4>
+        <a href="#top">回到顶部</a>
+        <a href="#faq">免责声明</a>
+      </div>
+    </div>
+  </div>
+  <div class="f-bottom">
+    <span>© 2026 综合工具箱 · 保留所有权利</span>
+    <span>本站为静态页面，下载文件由第三方存储服务提供</span>
+  </div>
+</footer>
+
+<!-- ===================== Toast ===================== -->
+<div class="toast" id="toast">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+  <span id="toastText"></span>
+</div>
+
+<script>
+/* =========================================================
+   发布配置 —— 只需要改这里
+   ---------------------------------------------------------
+   downloads 里填安装包地址，支持两种写法：
+     1) 相对路径："./downloads/综合工具箱_v1.0.0_x64.exe"
+     2) 完整链接："https://your-domain.com/files/setup.exe"
+   留空 = 该平台暂未上线，点击会提示「即将开放」。
+   ========================================================= */
+const RELEASE = {
+  version : "2.0.0",
+  date    : "2026-12-14",
+  size    : "约 315 MB",
+  sha256  : "f32d2199d1ff968a8bd84dcd09b6f0f3709cc9fd0d73bfc027459416afadbacf",
+  downloads: {
+    windows: "",           // ← 填 Windows 安装包地址
+    macos  : "",           // ← 预留
+    android: "",           // ← 预留
+    ios    : "",           // ← 预留
+    linux  : ""            // ← 预留
+  }
+};
+
+const PLATFORM_NAME = {
+  windows: "Windows",
+  macos  : "macOS",
+  android: "Android",
+  ios    : "iOS",
+  linux  : "Linux"
+};
+
+/* ---------- 注入配置到页面 ---------- */
+(function initMeta(){
+  const v = "v" + RELEASE.version;
+  document.getElementById("navVer").textContent = v;
+  document.getElementById("relVer").innerHTML = v + '<span>Stable</span>';
+  document.getElementById("relDate").textContent = "发布于 " + RELEASE.date;
+  document.getElementById("relSize").textContent = RELEASE.size;
+
+  const shaEl = document.getElementById("shaText");
+  if (RELEASE.sha256) {
+    shaEl.textContent = RELEASE.sha256;
+  } else {
+    shaEl.textContent = "待填入安装包校验值";
+  }
+})();
+
+/* ---------- Toast ---------- */
+let toastTimer = null;
+function toast(msg){
+  const el = document.getElementById("toast");
+  document.getElementById("toastText").textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+}
+
+/* ---------- 下载按钮统一处理 ---------- */
+function handleDownload(platform){
+  const url = RELEASE.downloads[platform];
+  if (url && url.trim() !== "") {
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "";
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    return;
+  }
+  const name = PLATFORM_NAME[platform] || "该平台";
+  if (platform === "windows") {
+    toast("安装包还没上传，配置 RELEASE.downloads.windows 后即可下载");
+  } else {
+    toast(name + " 版本还在适配中，敬请期待");
+  }
+}
+
+document.querySelectorAll("[data-download]").forEach(el => {
+  el.addEventListener("click", e => {
+    e.preventDefault();
+    handleDownload(el.dataset.download);
+  });
+});
+
+/* ---------- 已配置的平台按钮自动点亮 ---------- */
+(function lightUpPlatforms(){
+  document.querySelectorAll(".plat[data-download]").forEach(el => {
+    const url = RELEASE.downloads[el.dataset.download];
+    if (url && url.trim() !== "") {
+      el.classList.add("is-ready");
+      const tag = el.querySelector(".reserve");
+      if (tag) tag.textContent = "可下载";
+    }
+  });
+})();
+
+/* ---------- 复制 SHA-256 ---------- */
+document.getElementById("copySha").addEventListener("click", async () => {
+  if (!RELEASE.sha256) { toast("还没有填入校验值"); return; }
+  try {
+    await navigator.clipboard.writeText(RELEASE.sha256);
+    toast("校验值已复制");
+  } catch (err) {
+    toast("复制失败，请手动选中后复制");
+  }
+});
+
+/* ---------- 滚动入场 ---------- */
+(function revealOnScroll(){
+  const items = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) {
+    items.forEach(i => i.classList.add("in"));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        en.target.classList.add("in");
+        io.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+  items.forEach((el, i) => {
+    el.style.transitionDelay = (i % 4) * 60 + "ms";
+    io.observe(el);
+  });
+})();
+</script>
+</body>
+</html>
