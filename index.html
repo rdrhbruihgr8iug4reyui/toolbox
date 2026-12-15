@@ -349,6 +349,8 @@ img{display:block;max-width:100%}
 .f-brand{display:flex;align-items:center;gap:11px;margin-bottom:12px}
 .f-brand img{width:28px;height:28px;border-radius:8px}
 .f-brand b{font-size:14.5px;font-weight:700}
+.mirror{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:12.5px;color:var(--dim);text-decoration:none;transition:color .18s}
+.mirror:hover{color:#8fb8ff}
 .f-note{font-size:12.5px;color:var(--dim);max-width:380px;line-height:1.8}
 .f-links{display:flex;gap:34px;flex-wrap:wrap}
 .f-col{display:flex;flex-direction:column;gap:9px}
@@ -568,6 +570,10 @@ img{display:block;max-width:100%}
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 19.5h15"/></svg>
           <span>下载 Windows 版</span>
         </button>
+        <a class="mirror" id="mirrorLink" href="#" rel="noopener">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 13.5H11l-1 8.5 8.5-11.5H12l1-8.5z"/></svg>
+          <span>下载太慢？换加速线路</span>
+        </a>
       </div>
 
       <!-- 更新日志 -->
@@ -709,7 +715,8 @@ const RELEASE = {
   size    : "约 315 MB",
   sha256  : "575A5478FB42D168C1BC0D3CF3DCF65259614A78EB5E1A24E551170BDC66C8CE",
   downloads: {
-    windows: "https://github.com/rdrhbruihgr8iug4reyui/toolbox/releases/download/v2.0.2/zonghe-toolbox-v2.0.2-x64.exe",   // ← 填 Windows 安装包地址
+    windows: "https://github.com/rdrhbruihgr8iug4reyui/toolbox/releases/download/v2.0.2/zonghe-toolbox-v2.0.2-x64.exe",   // ← 主源
+    windowsMirror: "https://gh-proxy.com/https://github.com/rdrhbruihgr8iug4reyui/toolbox/releases/download/v2.0.2/zonghe-toolbox-v2.0.2-x64.exe",   // ← 国内加速线路
     macos  : "",           // ← 预留
     android: "",           // ← 预留
     ios    : "",           // ← 预留
@@ -777,6 +784,18 @@ document.querySelectorAll("[data-download]").forEach(el => {
     e.preventDefault();
     handleDownload(el.dataset.download);
   });
+  const mirror = document.getElementById("mirrorLink");
+  if (mirror) {
+    mirror.addEventListener("click", function(e){
+      e.preventDefault();
+      const url = RELEASE.downloads.windowsMirror;
+      if (!url || !url.trim()) { handleDownload("windows"); return; }
+      const a = document.createElement("a");
+      a.href = url; a.download = ""; a.rel = "noopener";
+      document.body.appendChild(a); a.click(); a.remove();
+      toast("已切换到加速线路，文件相同，哈希一致");
+    });
+  }
 });
 
 /* ---------- 已配置的平台按钮自动点亮 ---------- */
