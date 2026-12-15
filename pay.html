@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>综合工具箱 · 开通会员</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;padding:20px 16px 40px;
+  font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  color:#1a2233;
+  background:linear-gradient(165deg,#eef3ff 0%,#f8fafc 38%,#f2f6ff 100%);
+  min-height:100vh;
+}
+.wrap{max-width:440px;margin:0 auto}
+h1{font-size:21px;margin:4px 0 6px;letter-spacing:.4px}
+.sub{color:#6b7690;font-size:13px;margin:0 0 18px}
+.card{
+  background:rgba(255,255,255,.78);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,.9);
+  border-radius:16px;
+  box-shadow:0 6px 26px rgba(23,43,99,.07);
+  padding:16px;
+  margin-bottom:14px;
+}
+.label{font-size:12px;color:#7b859c;letter-spacing:.5px;margin-bottom:8px}
+.oid{
+  display:flex;align-items:center;gap:10px;
+  font:600 17px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;
+  color:#12306e;word-break:break-all;
+}
+.oid span{flex:1;min-width:0}
+.copy{
+  flex:none;padding:7px 13px;border:none;border-radius:9px;
+  background:#1e5eff;color:#fff;font-size:13px;font-weight:600;cursor:pointer;
+}
+.copy:active{transform:scale(.96)}
+.copy.done{background:#12a05c}
+.miss{color:#c2410c;font-size:13.5px}
+input.manual{
+  width:100%;margin-top:10px;padding:11px 13px;border-radius:11px;
+  border:1px solid #cfd8ea;background:#fff;font-size:15px;
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+input.manual:focus{outline:none;border-color:#1e5eff;box-shadow:0 0 0 3px rgba(30,94,255,.12)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 4px;text-align:left;border-bottom:1px solid #edf0f7}
+th{color:#7b859c;font-weight:500;font-size:12.5px}
+tr:last-child td{border-bottom:none}
+td.p{text-align:right;font-weight:600;color:#12306e;white-space:nowrap}
+.best{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:6px;background:#fff1e6;color:#c2410c;font-size:11px;font-weight:600;vertical-align:1px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tab{
+  flex:1;padding:10px;border-radius:11px;border:1px solid #dfe5f1;background:#fff;
+  font-size:14px;font-weight:600;color:#5a6784;cursor:pointer;transition:.15s;
+}
+.tab.on{background:#1e5eff;border-color:#1e5eff;color:#fff;box-shadow:0 4px 14px rgba(30,94,255,.24)}
+.qrbox{text-align:center}
+.qrbox img{
+  width:100%;max-width:268px;border-radius:12px;display:block;margin:0 auto;
+  border:1px solid #eaeef6;background:#fff;
+}
+.warn{
+  margin-top:14px;padding:12px 14px;border-radius:12px;
+  background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:13.5px;line-height:1.65;
+}
+.warn b{color:#c2410c}
+ol.steps{margin:0;padding-left:20px;font-size:14px}
+ol.steps li{margin:7px 0;padding-left:2px}
+ol.steps b{color:#12306e}
+.foot{text-align:center;font-size:12.5px;color:#8b95ab;margin-top:22px;line-height:1.9}
+.foot a{color:#1e5eff;text-decoration:none;font-weight:600}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>开通会员</h1>
+  <p class="sub">选好时长 → 扫码付款 → 自动开通，不用等人工</p>
+
+  <div class="card">
+    <div class="label">你的订单号</div>
+    <div id="oidBox" class="oid hide">
+      <span id="oidVal"></span>
+      <button class="copy" id="copyBtn" type="button">复制</button>
+    </div>
+    <div id="missBox" class="hide">
+      <div class="miss">没读到订单号。请回软件里重新点一次「购买」，或者把软件上显示的订单号填在下面：</div>
+      <input class="manual" id="manualOid" placeholder="OD20261215XXXXXXXXXX" autocomplete="off" spellcheck="false">
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label">价目表</div>
+    <table>
+      <tr><th>时长</th><th style="text-align:right">价格</th></tr>
+      <tr><td>1 天</td><td class="p">¥5</td></tr>
+      <tr><td>7 天</td><td class="p">¥10</td></tr>
+      <tr><td>30 天</td><td class="p">¥25</td></tr>
+      <tr><td>365 天</td><td class="p">¥65</td></tr>
+      <tr><td>永久<span class="best">最划算</span></td><td class="p">¥98</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="label">扫码付款</div>
+    <div class="tabs">
+      <button class="tab on" data-k="alipay" type="button">支付宝</button>
+      <button class="tab" data-k="wechat" type="button">微信</button>
+    </div>
+    <div class="qrbox">
+      <img id="qr" src="pay-alipay.png" alt="收款二维码">
+    </div>
+    <div class="warn">
+      <b>付款时记得在「备注」里填上订单号。</b><br>
+      不填备注的话，对不上账，只能等你自己来找我补开。
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label">付完之后</div>
+    <ol class="steps">
+      <li>付款成功就关掉这个页面，<b>回到软件</b>。</li>
+      <li>等一会儿（一般 <b>1 分钟内</b>），会员会自动到账，不用你手动激活。</li>
+      <li>超过 5 分钟还没到，加下面的群，把<b>订单号 + 付款截图</b>发给我，人工给你补。</li>
+    </ol>
+  </div>
+
+  <div class="foot">
+    有问题加 QQ 群 <a href="https://qm.qq.com/q/1137769790" target="_blank" rel="noopener">1137769790</a><br>
+    付款前请确认收款人姓名，别扫到别人转发的码
+  </div>
+
+</div>
+
+<script>
+(function(){
+  var KEYS = ['param','order','order_id','orderid','out_trade_no','no','id','trade_no','orderNo','order_no'];
+  var oid = '';
+
+  function pick(str){
+    try{
+      var q = new URLSearchParams(str);
+      for (var i=0;i<KEYS.length;i++){
+        var v = q.get(KEYS[i]);
+        if (v) return v.trim();
+      }
+    }catch(e){}
+    return '';
+  }
+
+  oid = pick(location.search);
+  if (!oid && location.hash) oid = pick(location.hash.replace(/^#\??/,''));
+  if (!oid) oid = pick((location.search||'') + '&' + (location.hash||'').replace(/^#\??/,''));
+
+  var oidBox = document.getElementById('oidBox');
+  var missBox = document.getElementById('missBox');
+  var oidVal = document.getElementById('oidVal');
+  var copyBtn = document.getElementById('copyBtn');
+  var manual = document.getElementById('manualOid');
+
+  if (oid){
+    oidVal.textContent = oid;
+    oidBox.classList.remove('hide');
+  } else {
+    missBox.classList.remove('hide');
+  }
+
+  copyBtn.addEventListener('click', function(){
+    var text = oidVal.textContent || '';
+    if (!text) return;
+    var done = function(){
+      copyBtn.textContent = '已复制';
+      copyBtn.classList.add('done');
+      setTimeout(function(){ copyBtn.textContent='复制'; copyBtn.classList.remove('done'); }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(text, done); });
+    } else {
+      fallback(text, done);
+    }
+  });
+
+  function fallback(text, cb){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); cb(); }catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  var qr = document.getElementById('qr');
+  var tabs = document.querySelectorAll('.tab');
+  for (var i=0;i<tabs.length;i++){
+    tabs[i].addEventListener('click', function(){
+      for (var j=0;j<tabs.length;j++) tabs[j].classList.remove('on');
+      this.classList.add('on');
+      qr.src = this.getAttribute('data-k') === 'wechat' ? 'pay-wechat.png' : 'pay-alipay.png';
+    });
+  }
+})();
+</script>
+</body>
+</html>
