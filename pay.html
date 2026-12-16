@@ -72,6 +72,20 @@ ol.steps li{margin:7px 0;padding-left:2px}
 ol.steps b{color:#12306e}
 .foot{text-align:center;font-size:12.5px;color:#8b95ab;margin-top:22px;line-height:1.9}
 .foot a{color:#1e5eff;text-decoration:none;font-weight:600}
+.paytip{margin:0 0 12px;font-size:13.5px;color:#4b5568;line-height:1.7}
+.notify{
+  width:100%;padding:14px 12px;border:none;border-radius:12px;
+  background:#149E6B;color:#fff;font-size:15.5px;font-weight:700;cursor:pointer;
+  box-shadow:0 6px 16px rgba(20,158,107,.24);transition:.15s;
+}
+.notify:active{transform:scale(.98)}
+.notify:disabled{opacity:.72;cursor:default;box-shadow:none}
+.notify.done{background:#0f8a52}
+.notify.retry{background:#1e5eff;box-shadow:0 6px 16px rgba(30,94,255,.22)}
+.nstatus{margin-top:10px;font-size:13px;line-height:1.65;color:#6b7690;min-height:20px;white-space:pre-wrap}
+.nstatus.ok{color:#0f8a52;font-weight:600}
+.nstatus.err{color:#b42318}
+.nstatus.warn{color:#b45309}
 .hide{display:none!important}
 </style>
 </head>
@@ -79,7 +93,7 @@ ol.steps b{color:#12306e}
 <div class="wrap">
 
   <h1>开通会员</h1>
-  <p class="sub">选好时长 → 扫码付款 → 自动开通，不用等人工</p>
+  <p class="sub">选好时长 → 扫码付款 → 点「我已付款」通知卖家 → 核对到账后自动开通</p>
 
   <div class="card">
     <div class="label">你的订单号</div>
@@ -123,10 +137,13 @@ ol.steps b{color:#12306e}
   <div class="card">
     <div class="label">付完之后</div>
     <ol class="steps">
-      <li>付款成功就关掉这个页面，<b>回到软件</b>。</li>
-      <li>等一会儿（一般 <b>1 分钟内</b>），会员会自动到账，不用你手动激活。</li>
-      <li>超过 5 分钟还没到，加下面的群，把<b>订单号 + 付款截图</b>发给我，人工给你补。</li>
+      <li>付款时在<b>备注里填上订单号</b>，付款成功后回到本页面。</li>
+      <li>点下面的<b>「我已付款，通知卖家确认」</b>按钮，卖家手机会收到提醒。</li>
+      <li>卖家核对到账后点确认，<b>回到软件，会员会自动开通</b>，不用手动激活。</li>
+      <li>超过 10 分钟还没到，加下面的群，把<b>订单号 + 付款截图</b>发给我，人工给你补。</li>
     </ol>
+    <button class="notify" id="notifyBtn" type="button">我已付款，通知卖家确认</button>
+    <div class="nstatus" id="notifyStatus"></div>
   </div>
 
   <div class="foot">
@@ -227,6 +244,82 @@ ol.steps b{color:#12306e}
     qr.src = channel === 'wechat' ? 'pay-wechat.png' : 'pay-alipay.png';
     qr.alt = channel === 'wechat' ? '微信收款二维码' : '支付宝收款二维码';
   }
+
+  // 我已付款：通知后端给卖家发飞书确认卡片（不自动发卡，必须卖家核对后确认）
+  var API_BASES = ['https://zonghe-api.pages.dev', 'https://zonghe-api-proxy.pages.dev'];
+  var notifyBtn = document.getElementById('notifyBtn');
+  var notifyStatus = document.getElementById('notifyStatus');
+  function setNotify(text, cls){
+    notifyStatus.textContent = text || '';
+    notifyStatus.className = 'nstatus' + (cls ? ' ' + cls : '');
+  }
+  function currentOid(){
+    var v = (oidVal.textContent || '').trim();
+    if (v) return v;
+    if (manual && manual.value) return manual.value.trim();
+    return '';
+  }
+  function syncBtn(){
+    if (!notifyBtn) return;
+    if (!currentOid()){
+      notifyBtn.disabled = true;
+      setNotify('还没有订单号：请回到软件里重新点一次「购买」，或在上方输入订单号。', 'warn');
+    } else if (notifyBtn.disabled && !notifyBtn.classList.contains('done')){
+      notifyBtn.disabled = false;
+      setNotify('');
+    }
+  }
+  if (manual) manual.addEventListener('input', syncBtn);
+  if (!oid) syncBtn();
+  function postNotify(id, idx){
+    idx = idx || 0;
+    return fetch(API_BASES[idx] + '/api/orders/notify', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({order_id: id})
+    }).then(function(r){
+      return r.json().catch(function(){ return {ok:false, detail:'HTTP ' + r.status}; }).then(function(d){
+        return {r:r, d:d};
+      });
+    }).catch(function(err){
+      if (idx + 1 < API_BASES.length) return postNotify(id, idx + 1);
+      throw err;
+    });
+  }
+  if (notifyBtn) notifyBtn.addEventListener('click', function(){
+    var id = currentOid();
+    if (!id){ setNotify('请先填写订单号。', 'err'); return; }
+    notifyBtn.disabled = true;
+    notifyBtn.classList.remove('retry');
+    notifyBtn.textContent = '正在通知卖家…';
+    setNotify('正在发送通知，请稍候…', '');
+    postNotify(id).then(function(x){
+      var d = x.d || {};
+      if (x.r.ok && d.ok !== false){
+        notifyBtn.classList.add('done');
+        if (d.already_paid){
+          notifyBtn.textContent = '订单已支付，正在开通…';
+          setNotify('这个订单已经标记为已支付，回到软件稍等，会员会自动开通。', 'ok');
+        } else if (d.throttled){
+          notifyBtn.textContent = '已通知卖家，等待核对到账';
+          setNotify('刚才已经通知过卖家了，请稍候等待核对，不用重复点。', 'ok');
+        } else {
+          notifyBtn.textContent = '已通知卖家，等待核对到账';
+          setNotify('已通知卖家。卖家核对支付宝/微信到账后点确认，软件里会自动开通会员。', 'ok');
+        }
+        return;
+      }
+      notifyBtn.disabled = false;
+      notifyBtn.classList.add('retry');
+      notifyBtn.textContent = '重新通知卖家';
+      setNotify(d.detail || d.message || '通知失败，请稍后重试或加 QQ 群 1137769790。', 'err');
+    }).catch(function(){
+      notifyBtn.disabled = false;
+      notifyBtn.classList.add('retry');
+      notifyBtn.textContent = '网络异常，点此重试';
+      setNotify('网络异常，通知没发出去。请检查网络后再点一次，或加 QQ 群 1137769790。', 'err');
+    });
+  });
 })();
 </script>
 </body>
