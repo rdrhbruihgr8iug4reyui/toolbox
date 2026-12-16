@@ -106,8 +106,8 @@ ol.steps b{color:#12306e}
   </div>
 
   <div class="card">
-    <div class="label">扫码付款</div>
-    <div class="tabs">
+    <div class="label" id="payLabel">扫码付款</div>
+    <div class="tabs" id="payTabs">
       <button class="tab on" data-k="alipay" type="button">支付宝</button>
       <button class="tab" data-k="wechat" type="button">微信</button>
     </div>
@@ -202,6 +202,30 @@ ol.steps b{color:#12306e}
       this.classList.add('on');
       qr.src = this.getAttribute('data-k') === 'wechat' ? 'pay-wechat.png' : 'pay-alipay.png';
     });
+  }
+
+  // 客户端带 channel=wechat / channel=alipay 打开时，只显示所选渠道的收款码，不再显示切换按钮
+  var CH_KEYS = ['channel','pay','pay_type','paytype'];
+  function pickCh(str){
+    try{
+      var q = new URLSearchParams(str);
+      for (var i=0;i<CH_KEYS.length;i++){
+        var v = (q.get(CH_KEYS[i]) || '').trim().toLowerCase();
+        if (v === 'wechat' || v === 'weixin' || v === 'wx') return 'wechat';
+        if (v === 'alipay' || v === 'zfb' || v === 'ali') return 'alipay';
+      }
+    }catch(e){}
+    return '';
+  }
+  var channel = pickCh(location.search);
+  if (!channel && location.hash) channel = pickCh(location.hash.replace(/^#\??/,''));
+  if (channel){
+    var tabsEl = document.getElementById('payTabs');
+    if (tabsEl) tabsEl.classList.add('hide');
+    var payLabel = document.getElementById('payLabel');
+    if (payLabel) payLabel.textContent = (channel === 'wechat' ? '微信扫码付款' : '支付宝扫码付款');
+    qr.src = channel === 'wechat' ? 'pay-wechat.png' : 'pay-alipay.png';
+    qr.alt = channel === 'wechat' ? '微信收款二维码' : '支付宝收款二维码';
   }
 })();
 </script>
